@@ -9,8 +9,9 @@ def printer():
         print(i)
 
 printer()
-songinput = input("AHHHHHHHHH ")
-pygame.mixer.music.load(f"music\{songinput}.mp3")
-pygame.mixer.music.play()
-while pygame.mixer.music.get_busy:
-    time.sleep(0.1)
+
+def playmusic():
+    pygame.mixer.music.load(r"music\Air raid siren.mp3")
+    pygame.mixer.music.play()
+    while pygame.mixer.music.get_busy:
+        time.sleep(0.1)

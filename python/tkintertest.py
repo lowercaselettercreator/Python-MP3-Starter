@@ -18,7 +18,7 @@ entry.pack(pady=10)
 button_row = tk.Frame(window)
 button_row.pack(pady=10)
 
-tk.Button(button_row, text="play music lol", command=playmusic).pack(side="left", ipadx=50, ipady=50)
+tk.Button(button_row, text="play music lol", command=playmusic).pack(side="left", ipadx=50, ipady=20)
 window.mainloop() 
 
 window = tk.Tk()

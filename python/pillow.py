@@ -1,5 +1,10 @@
 from PIL import Image
-asdasd = "P"
-im = Image.open(r"images\R.png")
-print(im.format, im.size, im.mode)
-im.show()
+import glob, os
+
+size = 128, 128
+
+for infile in glob.glob("*.jpg"):
+    file, ext = os.path.splitext(infile)
+    with Image.open(infile) as im:
+        im.thumbnail(size)
+        im.save(file + ".thumbnail", "JPEG")

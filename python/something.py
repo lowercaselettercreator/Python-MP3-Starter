@@ -1,16 +1,18 @@
-import os, sys
-from PIL import Image
+import tkinter as tk
 
-size = (128, 128)
+# 1. Create the blank window (your bedroom)
+root = tk.Tk()
+root.title("My Photo Album")
 
-for infile in sys.argv[1:]:
-    outfile = os.path.splitext(infile)[0] + ".thumbnail"
-    if infile != outfile:
-        try:
-            with Image.open(infile) as im:
-                im.thumbnail(size)
-                im.save(outfile, "JPEG")
-        except OSError:
-            print("cannot create thumbnail for", infile)
+# 2. Load the picture file (the photograph)
+# Replace "your_image.png" with the exact name of your picture file
+my_picture = tk.PhotoImage(file="python/R.png")
 
-print("spherical object")
+# 3. Put the picture inside a frame (the Label)
+picture_frame = tk.Label(root, image=my_picture)
+
+# 4. Hang the frame on the wall (pack it into the window)
+picture_frame.pack()
+
+# 5. Keep the window open
+root.mainloop()

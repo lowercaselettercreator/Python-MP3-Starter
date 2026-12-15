@@ -2,28 +2,15 @@ import tkinter as tk
 import pygame
 pygame.mixer.init()
 import time
-from PIL import Image
+from PIL import Image, ImageTk
 
 def playmusic():
+    # this plays music
     g = entry.get()
     pygame.mixer.music.load(f"music\{g}.mp3")
     pygame.mixer.music.play()
     while pygame.mixer.music.get_busy:
         time.sleep(0.1)
-    frameoftheframe = tk.Tk()
-    frameoftheframe.geometry("300x200")
-    picture = tk.PhotoImage(file="python/R.png")
-    pictureframe = tk.Label(frameoftheframe, image=picture)
-    pictureframe.pack()
-    frameoftheframe.mainloop()
-
-def testfunction():
-    frameoftheframe = tk.Tk()
-    frameoftheframe.geometry("300x200")
-    picture = tk.PhotoImage(file="python/R.png")
-    pictureframe = tk.Label(window, image=picture)
-    pictureframe.pack()
-    frameoftheframe.mainloop()
 
 
 window = tk.Tk()

@@ -2,16 +2,14 @@ import tkinter as tk
 import pygame
 pygame.mixer.init()
 from PIL import Image, ImageTk
-import time
-
-def openimage():
-    img = ImageTk.PhotoImage(file="python/R.png")
-    label.config(image=img)
-    label.image = img
 
 def playmusic():
-    pygame.mixer.music.load("music/Air raid siren.mp3")
+    h = entry.get
+    pygame.mixer.music.load(f"music/{h}.mp3")
     pygame.mixer.music.play()
+    img = ImageTk.PhotoImage(file=f"images/{h}.jpg")
+    label.config(image=img)
+    label.image = img
 
 
 window = tk.Tk()
